@@ -11,37 +11,42 @@ export function ThemeControls({ compact = false }: { compact?: boolean }) {
     <div className="theme-controls">
       <button
         type="button"
-        className="icon-button"
+        className="icon-button theme-toggle"
         onClick={toggleTheme}
         aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
         title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+        aria-pressed={theme === "dark"}
       >
-        <span aria-hidden="true" style={{ fontSize: "15px" }}>
-          {theme === "light" ? "🌙" : "☀️"}
-        </span>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          {theme === "light" ? (
+            <path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z" />
+          ) : (
+            <>
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+            </>
+          )}
+        </svg>
         {!compact && <span className="hidden md:inline">{theme === "light" ? "Dark" : "Light"}</span>}
       </button>
 
       <div style={{ position: "relative" }}>
         <button
           type="button"
-          className="icon-button"
+          className="icon-button palette-toggle"
           onClick={() => setOpen((prev) => !prev)}
           aria-expanded={open}
+          aria-controls="color-palette-menu"
           aria-label="Choose color palette"
           title="Color Palette"
         >
-          <span
-            aria-hidden="true"
-            style={{
-              width: "14px",
-              height: "14px",
-              borderRadius: "50%",
-              background: PALETTES.find((p) => p.id === palette)?.swatch || "#10afb2",
-              border: "2px solid var(--surface)",
-              boxShadow: "0 0 0 1px var(--line)",
-            }}
-          />
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M12 3a9 9 0 1 0 0 18h1.1a2 2 0 0 0 1.5-3.3 1.5 1.5 0 0 1 1.1-2.5H18a3 3 0 0 0 3-3c0-5.1-4-9.2-9-9.2Z" />
+            <circle cx="7.5" cy="11" r="1" />
+            <circle cx="10" cy="7.5" r="1" />
+            <circle cx="14" cy="7.5" r="1" />
+            <circle cx="17" cy="11" r="1" />
+          </svg>
           {!compact && <span className="hidden md:inline">Palette</span>}
         </button>
 
@@ -52,9 +57,10 @@ export function ThemeControls({ compact = false }: { compact?: boolean }) {
               style={{ position: "fixed", inset: 0, zIndex: 45 }}
               aria-hidden="true"
             />
-            <div className="palette-popover card" role="menu" aria-label="Color palettes">
-              <div style={{ fontSize: "11px", fontWeight: 800, color: "var(--muted)", textTransform: "uppercase", letterSpacing: "0.8px", marginBottom: "8px" }}>
-                Color Palette
+            <div id="color-palette-menu" className="palette-popover card" role="menu" aria-label="Color palettes">
+              <div className="palette-heading">
+                <span>Accent color</span>
+                <span className="palette-mode">{theme} mode</span>
               </div>
               <div style={{ display: "grid", gap: "6px" }}>
                 {PALETTES.map((item) => {
