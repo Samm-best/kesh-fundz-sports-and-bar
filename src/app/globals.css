@@ -218,14 +218,15 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .whatsapp-chat {
   position: fixed; right: 20px; bottom: 20px; z-index: 26;
   display: inline-flex; align-items: center; justify-content: center; gap: 9px;
-  min-height: 50px; padding: 0 17px; border: 1px solid rgba(255, 255, 255, 0.6);
-  border-radius: 999px; background: #20bd5a; color: #062b16;
-  box-shadow: 0 8px 24px rgba(8, 70, 32, 0.25);
-  font-size: 13px; font-weight: 850; text-decoration: none;
+  width: 40px; height: 40px; padding: 0; border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 50%; background: #10234a; color: #fff;
+  box-shadow: 0 3px 12px rgba(8, 18, 46, 0.2);
+  text-decoration: none; opacity: 0.78;
   transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
 }
-.whatsapp-chat:hover { background: #25d366; box-shadow: 0 10px 28px rgba(8, 70, 32, 0.32); transform: translateY(-2px); }
-.whatsapp-chat svg { width: 23px; height: 23px; flex: 0 0 auto; }
+.whatsapp-chat:hover { background: #183568; box-shadow: 0 5px 16px rgba(8, 18, 46, 0.25); transform: translateY(-1px); opacity: 1; }
+.whatsapp-chat svg { width: 20px; height: 20px; flex: 0 0 auto; }
+.whatsapp-chat span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
 
 /* ---------- App Shell ---------- */
 .app-shell { min-height: 100vh; display: grid; grid-template-columns: 250px minmax(0, 1fr); }
@@ -722,8 +723,7 @@ tbody tr:hover { background: var(--surface-alt); }
   .login-hero-footer span { overflow-wrap: anywhere; }
   .login-panel { padding: 18px 14px 28px; gap: 12px; }
   .slide-controls { gap: 7px; flex-wrap: wrap; }
-  .whatsapp-chat { right: 14px; bottom: calc(78px + env(safe-area-inset-bottom)); width: 50px; min-height: 50px; padding: 0; }
-  .whatsapp-chat span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+  .whatsapp-chat { right: 12px; bottom: calc(76px + env(safe-area-inset-bottom)); width: 36px; height: 36px; }
   .modal-backdrop { align-items: end; padding: 8px; padding-bottom: max(8px, env(safe-area-inset-bottom)); }
   .modal-panel { width: 100%; max-height: 92vh; max-height: 92dvh; border-radius: 18px 18px 12px 12px; padding: 18px; }
 }

@@ -2,11 +2,11 @@ export function WhatsAppChat() {
   return (
     <a
       className="whatsapp-chat"
-      href="https://wa.me/2347031830569?text=Hello%20SammyNex%20Technology%2C%20I%20need%20support%20with%20Kesh%20Fundz."
+      href="https://wa.me/2347031830569?text=Hello%20SammyNex%20Technology%2C%20I%27d%20like%20to%20get%20in%20touch."
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat with SammyNex Technology on WhatsApp"
-      title="Chat with SammyNex Technology"
+      aria-label="Contact SammyNex Technology on WhatsApp"
+      title="SammyNex Technology"
     >
       <svg viewBox="0 0 32 32" aria-hidden="true">
         <path
