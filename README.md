@@ -34,6 +34,21 @@ Open `http://localhost:3000`.
 3. Ensure the MongoDB Atlas network rules permit the Vercel deployment to connect. Avoid committing `.env.local` or production credentials.
 4. Deploy and verify the sign-in page, then use the one-time setup key to create the first owner account.
 
+### Resetting shop data
+
+Only do this after taking a database backup. This permanently deletes all documents from the users, products, stock movements, sales, expenses, customers, suppliers, business settings and activity logs collections. It does not drop collections or indexes, or change the database schema. The reset requires MongoDB transaction support (as provided by MongoDB Atlas).
+
+Send a `POST` request to `/api/setup/reset` with JSON containing the configured `SETUP_KEY` and the exact confirmation string:
+
+```json
+{
+  "setupKey": "<your SETUP_KEY>",
+  "confirmation": "RESET ALL DATA"
+}
+```
+
+After a successful reset, open `/login` and create the replacement owner account using the same setup key. The login page will offer owner setup when no user accounts exist. Once the new owner has been created, remove or rotate `SETUP_KEY`.
+
 ## Implementation status
 
 The application includes database-backed APIs, session authentication, role-based authorization,
